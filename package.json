@@ -1,0 +1,1 @@
+{"name":"evolvia-template","private":true,"type":"module","scripts":{"bot":"node bot.js","gates":"node gates.mjs","test":"node tests/rules.test.mjs"}}
