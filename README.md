@@ -13,6 +13,7 @@ game/sim.js        all game rules: create(seed), step(state, input), hash(state)
 game/render.js     draws the state on a canvas
 game/main.js       game loop, keyboard, sends milestones to the platform
 game/platform.js   the only way the game talks to Evolvia (fixed file)
+milestones.json    the milestones, for the platform (npm run meta writes it; a gate keeps it in sync)
 index.html         the page, with a strict Content-Security-Policy
 tests/             rule tests
 bot.js             a bot that plays the game with no browser
@@ -42,7 +43,7 @@ The gates:
 
 | Gate | Checks |
 |------|--------|
-| contract | `game/sim.js` exports the functions the platform needs, and the milestones are valid |
+| contract | `game/sim.js` exports the functions the platform needs, the milestones are valid, and `milestones.json` matches them |
 | syntax | every file parses |
 | rule tests | `tests/*.test.mjs` pass |
 | determinism | the rules use no randomness or clock of their own, and 5 recorded bot games replay identically |

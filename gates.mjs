@@ -35,6 +35,10 @@ await gate("contract", () => {
   if (!Array.isArray(ms) || !ms.length) return { ok: false, log: "milestones must be a non-empty array" };
   const bad = ms.filter((m) => !m.id || !m.name || !(m.minSeconds > 0));
   if (bad.length) return { ok: false, log: `every milestone needs id, name and minSeconds > 0: ${JSON.stringify(bad)}` };
+  // The platform reads milestones.json (it does not run game code), so it must match the rules exactly.
+  let file;
+  try { file = JSON.parse(read("milestones.json")); } catch { return { ok: false, log: "milestones.json is missing or not JSON; run: npm run meta" }; }
+  if (JSON.stringify(file) !== JSON.stringify(ms)) return { ok: false, log: "milestones.json does not match game/sim.js milestones; run: npm run meta" };
   return { ok: true, note: `${ms.length} milestones` };
 });
 
